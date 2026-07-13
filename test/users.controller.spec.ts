@@ -1,5 +1,6 @@
 import { Test } from '@nestjs/testing';
 
+import { JwtAuthGuard } from '../src/modules/auth/jwt-auth.guard';
 import { UsersController } from '../src/modules/users/controllers/users.controller';
 import { UsersService } from '../src/modules/users/services/users.service';
 
@@ -17,7 +18,10 @@ describe('UsersController', () => {
     const moduleRef = await Test.createTestingModule({
       controllers: [UsersController],
       providers: [{ provide: UsersService, useValue: usersService }],
-    }).compile();
+    })
+      .overrideGuard(JwtAuthGuard)
+      .useValue({ canActivate: () => true })
+      .compile();
 
     controller = moduleRef.get(UsersController);
     jest.clearAllMocks();

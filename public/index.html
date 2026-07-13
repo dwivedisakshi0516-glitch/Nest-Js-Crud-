@@ -3,19 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Users Dashboard</title>
+    <title>Auth Users Dashboard</title>
     <style>
       :root {
-        --bg: #0f172a;
+        --bg: #08111f;
         --panel: rgba(15, 23, 42, 0.92);
-        --panel-border: rgba(255, 255, 255, 0.08);
-        --text: #e8eefc;
-        --muted: #96a0be;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #edf4ff;
+        --muted: #9ba8c7;
+        --surface: #172033;
         --accent: #38bdf8;
-        --accent-2: #34d399;
-        --danger: #ff6b6b;
-        --surface: #1e293b;
-        --shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+        --accent-2: #22c55e;
+        --danger: #fb7185;
+        --warning: #fbbf24;
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
       }
 
       * {
@@ -24,111 +25,13 @@
 
       body {
         margin: 0;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-        background:
-          linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-          linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-          linear-gradient(135deg, #0f172a 0%, #111827 52%, #10202b 100%);
-        background-size: 44px 44px, 44px 44px, auto;
-        color: var(--text);
         min-height: 100vh;
-      }
-
-      .shell {
-        max-width: 1380px;
-        margin: 0 auto;
-        padding: 24px 20px 40px;
-      }
-
-      .hero {
-        display: grid;
-        gap: 16px;
-        grid-template-columns: minmax(0, 1fr) 380px;
-        align-items: start;
-        margin-bottom: 16px;
-      }
-
-      .card {
-        background: var(--panel);
-        border: 1px solid var(--panel-border);
-        box-shadow: var(--shadow);
-        backdrop-filter: blur(14px);
-        border-radius: 8px;
-      }
-
-      .hero-copy {
-        padding: 22px;
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 7px 10px;
-        border-radius: 999px;
-        background: rgba(56, 189, 248, 0.12);
-        color: #bae6fd;
-        font-size: 12px;
-        letter-spacing: 0;
-        text-transform: uppercase;
-      }
-
-      h1 {
-        margin: 14px 0 8px;
-        font-size: 34px;
-        line-height: 1.12;
-      }
-
-      .lead {
-        margin: 0;
-        max-width: 62ch;
-        color: var(--muted);
-        font-size: 15px;
-        line-height: 1.55;
-      }
-
-      .stats {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        margin-top: 18px;
-      }
-
-      .stat {
-        padding: 14px;
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-      }
-
-      .stat strong {
-        display: block;
-        font-size: 1.4rem;
-        margin-bottom: 4px;
-      }
-
-      .stat span {
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .panel {
-        padding: 20px;
-      }
-
-      .toolbar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 14px;
-        margin: 0 0 16px;
-        flex-wrap: wrap;
-      }
-
-      .actions {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), transparent 34rem),
+          radial-gradient(circle at top right, rgba(34, 197, 94, 0.12), transparent 30rem),
+          linear-gradient(135deg, #08111f 0%, #0f172a 52%, #06151d 100%);
       }
 
       button,
@@ -137,60 +40,102 @@
         font: inherit;
       }
 
-      .button {
-        border: 0;
-        border-radius: 8px;
-        padding: 11px 14px;
-        cursor: pointer;
-        font-weight: 700;
-        transition: transform 0.15s ease, opacity 0.15s ease;
+      .shell {
+        width: min(1320px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 28px 0 44px;
       }
 
-      .button:hover {
-        transform: translateY(-1px);
+      .hidden {
+        display: none !important;
       }
 
-      .button.primary {
-        background: linear-gradient(135deg, #0ea5e9, #22c55e);
-        color: #f8fafc;
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(16px);
       }
 
-      .button.secondary {
-        background: rgba(255, 255, 255, 0.08);
-        color: var(--text);
-      }
-
-      .button.danger {
-        background: rgba(255, 107, 107, 0.14);
-        color: #ffd0d0;
-      }
-
-      .button.compact {
-        padding: 9px 11px;
-        border-radius: 8px;
-      }
-
-      .row-actions {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-
-      .button:disabled {
-        cursor: not-allowed;
-        opacity: 0.45;
-        transform: none;
-      }
-
-      .layout {
+      .auth-wrap {
+        min-height: 100vh;
         display: grid;
-        grid-template-columns: 420px 1fr;
-        gap: 18px;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .auth-card {
+        width: min(980px, 100%);
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        overflow: hidden;
+      }
+
+      .auth-copy {
+        padding: 44px;
+        background:
+          linear-gradient(135deg, rgba(56, 189, 248, 0.16), transparent),
+          rgba(255, 255, 255, 0.02);
+      }
+
+      .auth-copy h1 {
+        margin: 16px 0 12px;
+        font-size: clamp(2.2rem, 5vw, 4.8rem);
+        line-height: 0.96;
+        letter-spacing: -0.08em;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(56, 189, 248, 0.13);
+        color: #bae6fd;
+        font-size: 0.76rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .auth-panel,
+      .panel {
+        padding: 24px;
+      }
+
+      .tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 6px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.06);
+        margin-bottom: 18px;
+      }
+
+      .tab {
+        border: 0;
+        border-radius: 10px;
+        padding: 11px;
+        color: var(--muted);
+        background: transparent;
+        cursor: pointer;
+        font-weight: 800;
+      }
+
+      .tab.active {
+        color: var(--text);
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(34, 197, 94, 0.18));
       }
 
       .form {
         display: grid;
-        gap: 10px;
+        gap: 12px;
       }
 
       .field {
@@ -199,33 +144,179 @@
       }
 
       .field label {
+        color: #d7def3;
         font-size: 0.9rem;
-        color: #cfd6ee;
       }
 
       .field input,
-      .field select {
-        border: 1px solid rgba(255, 255, 255, 0.1);
+      .field select,
+      .search input {
+        width: 100%;
+        border: 1px solid var(--border);
         background: var(--surface);
         color: var(--text);
-        border-radius: 8px;
-        padding: 11px 12px;
+        border-radius: 12px;
+        padding: 12px 13px;
         outline: none;
       }
 
-      .field select option,
-      .page-size select option {
+      .field input:focus,
+      .field select:focus,
+      .search input:focus {
+        border-color: rgba(56, 189, 248, 0.7);
+        box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+      }
+
+      .field select option {
         background: #111827;
         color: var(--text);
       }
 
-      .field input::placeholder {
-        color: #7f89ad;
+      .error-text {
+        min-height: 16px;
+        color: #fecdd3;
+        font-size: 0.8rem;
       }
 
-      .hint {
-        color: var(--muted);
-        font-size: 0.85rem;
+      .button {
+        border: 0;
+        border-radius: 12px;
+        padding: 12px 15px;
+        cursor: pointer;
+        font-weight: 850;
+        color: var(--text);
+        transition: transform 0.15s ease, opacity 0.15s ease;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+      }
+
+      .button:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+        transform: none;
+      }
+
+      .primary {
+        background: linear-gradient(135deg, #0ea5e9, #22c55e);
+      }
+
+      .secondary {
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .danger {
+        background: rgba(251, 113, 133, 0.18);
+        color: #fecdd3;
+      }
+
+      .compact {
+        padding: 9px 11px;
+        border-radius: 10px;
+      }
+
+      .icon-button {
+        display: inline-grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+        cursor: pointer;
+        transition: transform 0.15s ease, border-color 0.15s ease;
+      }
+
+      .icon-button:hover {
+        transform: translateY(-1px);
+        border-color: rgba(56, 189, 248, 0.55);
+      }
+
+      .icon-button.danger {
+        background: rgba(251, 113, 133, 0.14);
+        color: #fecdd3;
+      }
+
+      .icon-button svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2;
+      }
+
+      .toast {
+        margin-top: 12px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: rgba(34, 197, 94, 0.12);
+        color: #bbf7d0;
+        display: none;
+      }
+
+      .toast.show {
+        display: block;
+      }
+
+      .topbar,
+      .toolbar,
+      .pager,
+      .row-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .topbar,
+      .toolbar,
+      .pager {
+        justify-content: space-between;
+      }
+
+      .topbar {
+        margin-bottom: 18px;
+      }
+
+      .hero {
+        display: block;
+        margin-bottom: 18px;
+      }
+
+      .hero-copy {
+        padding: 28px;
+      }
+
+      .hero-copy h1 {
+        margin: 14px 0 10px;
+        max-width: 760px;
+        font-size: clamp(2rem, 5vw, 4.4rem);
+        line-height: 0.98;
+        letter-spacing: -0.08em;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      .stat {
+        padding: 15px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 1.5rem;
+        margin-bottom: 5px;
       }
 
       .table-wrap {
@@ -237,26 +328,23 @@
         border-collapse: collapse;
       }
 
-      thead th {
-        text-align: left;
-        font-size: 0.78rem;
-        letter-spacing: 0;
-        text-transform: uppercase;
-        color: #9ea8c8;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      th,
+      td {
         padding: 14px 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        text-align: left;
+        vertical-align: top;
       }
 
-      tbody td {
-        padding: 14px 10px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        vertical-align: top;
+      th {
+        color: #a9b4d1;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
       }
 
       .status {
         display: inline-flex;
-        align-items: center;
-        gap: 6px;
         padding: 6px 10px;
         border-radius: 999px;
         font-size: 0.85rem;
@@ -264,92 +352,55 @@
 
       .status.on {
         background: rgba(45, 212, 191, 0.14);
-        color: #8bf4e7;
+        color: #99f6e4;
       }
 
       .status.off {
         background: rgba(255, 255, 255, 0.08);
-        color: #cad3ef;
-      }
-
-      .topline {
-        display: flex;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin-bottom: 14px;
+        color: #cbd5e1;
       }
 
       .search {
-        flex: 1;
-        min-width: 220px;
+        width: min(320px, 100%);
       }
 
-      .search input {
-        width: 100%;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        background: var(--surface);
-        color: var(--text);
-        border-radius: 8px;
-        padding: 11px 12px;
-        outline: none;
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        background: rgba(2, 6, 23, 0.78);
+        backdrop-filter: blur(10px);
       }
 
-      .pager {
+      .modal {
+        width: min(520px, 100%);
+      }
+
+      .modal-header {
         display: flex;
+        align-items: flex-start;
         justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        margin-top: 18px;
-        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 18px;
       }
 
-      .pager-controls {
-        display: flex;
-        align-items: center;
+      .modal-header h2 {
+        margin: 8px 0 0;
+      }
+
+      .modal-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         gap: 10px;
-        flex-wrap: wrap;
-      }
-
-      .page-size {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--muted);
-      }
-
-      .page-size select {
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        background: var(--surface);
-        color: var(--text);
-        border-radius: 8px;
-        padding: 10px 12px;
-      }
-
-      .muted {
-        color: var(--muted);
-      }
-
-      .error {
-        color: #ffb4b4;
-      }
-
-      .toast {
-        margin-top: 12px;
-        padding: 12px 14px;
-        border-radius: 8px;
-        background: rgba(45, 212, 191, 0.1);
-        color: #9ff5e9;
-        display: none;
-      }
-
-      .toast.show {
-        display: block;
+        margin-top: 6px;
       }
 
       @media (max-width: 980px) {
-        .hero,
-        .layout {
+        .auth-card,
+        .hero {
           grid-template-columns: 1fr;
         }
 
@@ -357,110 +408,111 @@
           grid-template-columns: 1fr;
         }
       }
-
-      @media (max-width: 720px) {
-        h1 {
-          font-size: 28px;
-        }
-
-        .toolbar,
-        .pager {
-          align-items: stretch;
-        }
-
-        .actions,
-        .pager-controls,
-        .search {
-          width: 100%;
-        }
-
-        .button,
-        .page-size,
-        .page-size select {
-          width: 100%;
-        }
-      }
     </style>
   </head>
   <body>
-    <div class="shell">
-      <section class="hero">
-        <div class="card hero-copy">
-          <span class="eyebrow">NestJS Backend Dashboard</span>
-          <h1>View, create, edit, and delete users in one clean screen.</h1>
-          <p class="lead">
-            This dashboard talks directly to your NestJS API at <code>/api/users</code>. It
-            gives you a quick browser view of the backend without needing Swagger or Postman.
+    <main id="authView" class="auth-wrap">
+      <section class="card auth-card">
+        <div class="auth-copy">
+          <span class="eyebrow">Authenticated NestJS CRUD</span>
+          <h1>Login, signup, then manage users.</h1>
+          <p class="muted">
+            This page uses real backend validation, hashed passwords, JWT tokens, PostgreSQL
+            persistence, and Redis-backed user list caching.
           </p>
-
-          <div class="stats">
-            <div class="stat">
-              <strong id="statTotal">0</strong>
-              <span>Total users</span>
-            </div>
-            <div class="stat">
-              <strong id="statActive">0</strong>
-              <span>Active users</span>
-            </div>
-            <div class="stat">
-              <strong id="statStatus">Ready</strong>
-              <span>API status</span>
-            </div>
-          </div>
         </div>
 
-        <div class="card panel">
-          <div class="topline">
-            <div>
-              <div class="eyebrow">Quick start</div>
-              <h2 style="margin: 12px 0 8px">Seed a user</h2>
-              <div class="muted" id="formModeText">Create or update records from the browser.</div>
-            </div>
+        <div class="auth-panel">
+          <div class="tabs">
+            <button class="tab active" id="loginTab" type="button">Login</button>
+            <button class="tab" id="signupTab" type="button">Signup</button>
           </div>
 
-          <form id="userForm" class="form">
-            <input id="userId" type="hidden" />
+          <form id="loginForm" class="form" novalidate>
             <div class="field">
-              <label for="firstName">First name</label>
-              <input id="firstName" name="firstName" placeholder="John" required minlength="2" />
+              <label for="loginEmail">Email</label>
+              <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+              <div class="error-text" data-error-for="loginEmail"></div>
             </div>
             <div class="field">
-              <label for="lastName">Last name</label>
-              <input id="lastName" name="lastName" placeholder="Doe" required minlength="2" />
+              <label for="loginPassword">Password</label>
+              <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Minimum 8 characters" required />
+              <div class="error-text" data-error-for="loginPassword"></div>
             </div>
-            <div class="field">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" placeholder="john@company.com" required />
-            </div>
-            <div class="field">
-              <label for="phone">Phone</label>
-              <input id="phone" name="phone" placeholder="+1-202-555-0123" />
-            </div>
-            <div class="field">
-              <label for="isActive">Status</label>
-              <select id="isActive" name="isActive">
-                <option value="true">Active</option>
-                <option value="false">Inactive</option>
-              </select>
-            </div>
-            <button class="button primary" id="submitBtn" type="submit">Create user</button>
-            <button class="button secondary" id="cancelEditBtn" type="button" hidden>Cancel edit</button>
-            <div id="toast" class="toast"></div>
+            <button class="button primary" type="submit">Login</button>
           </form>
+
+          <form id="signupForm" class="form hidden" novalidate>
+            <div class="field">
+              <label for="signupFirstName">First name</label>
+              <input id="signupFirstName" placeholder="John" required />
+              <div class="error-text" data-error-for="signupFirstName"></div>
+            </div>
+            <div class="field">
+              <label for="signupLastName">Last name</label>
+              <input id="signupLastName" placeholder="Doe" required />
+              <div class="error-text" data-error-for="signupLastName"></div>
+            </div>
+            <div class="field">
+              <label for="signupEmail">Email</label>
+              <input id="signupEmail" type="email" autocomplete="email" placeholder="john@example.com" required />
+              <div class="error-text" data-error-for="signupEmail"></div>
+            </div>
+            <div class="field">
+              <label for="signupPassword">Password</label>
+              <input id="signupPassword" type="password" autocomplete="new-password" placeholder="StrongPass123" required />
+              <div class="error-text" data-error-for="signupPassword"></div>
+            </div>
+            <div class="field">
+              <label for="signupConfirmPassword">Confirm password</label>
+              <input id="signupConfirmPassword" type="password" autocomplete="new-password" placeholder="Repeat your password" required />
+              <div class="error-text" data-error-for="signupConfirmPassword"></div>
+            </div>
+            <div class="field">
+              <label for="signupPhone">Phone</label>
+              <input id="signupPhone" placeholder="+1-202-555-0123" />
+              <div class="error-text" data-error-for="signupPhone"></div>
+            </div>
+            <button class="button primary" type="submit">Create account</button>
+          </form>
+
+          <div id="authToast" class="toast"></div>
         </div>
       </section>
+    </main>
+
+    <main id="dashboardView" class="shell hidden">
+      <div class="topbar">
+        <div>
+          <span class="eyebrow">Session active</span>
+          <div class="muted" id="currentUserText">Logged in</div>
+        </div>
+        <button class="button secondary" id="logoutBtn" type="button">Logout</button>
+      </div>
+
+      <section class="hero">
+        <div class="card hero-copy">
+          <span class="eyebrow">Users dashboard</span>
+          <h1>Authenticated users listing.</h1>
+          <p class="muted">After login, this protected page shows users from PostgreSQL through your NestJS API and Redis cache.</p>
+          <div class="stats">
+            <div class="stat"><strong id="statTotal">0</strong><span class="muted">Total users</span></div>
+            <div class="stat"><strong id="statActive">0</strong><span class="muted">Active users</span></div>
+            <div class="stat"><strong id="statStatus">Ready</strong><span class="muted">API status</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div id="appToast" class="toast"></div>
 
       <section class="card panel">
         <div class="toolbar">
           <div>
-            <div class="eyebrow">User list</div>
-            <h2 style="margin: 12px 0 8px">All users</h2>
-            <div class="muted">Loaded from the backend API and refreshed live.</div>
+            <span class="eyebrow">Protected list</span>
+            <h2>All users</h2>
           </div>
-          <div class="actions">
-            <div class="search">
-              <input id="search" placeholder="Search by name or email" />
-            </div>
+          <div class="toolbar">
+            <div class="search"><input id="search" placeholder="Search by name, email, phone" /></div>
             <button class="button secondary" id="refreshBtn" type="button">Refresh</button>
           </div>
         </div>
@@ -478,60 +530,99 @@
               </tr>
             </thead>
             <tbody id="usersBody">
-              <tr>
-                <td colspan="6" class="muted">Loading users...</td>
-              </tr>
+              <tr><td colspan="6" class="muted">Loading users...</td></tr>
             </tbody>
           </table>
         </div>
 
         <div class="pager">
           <div class="muted" id="paginationSummary">Page 1 of 1</div>
-          <div class="pager-controls">
-            <label class="page-size" for="pageSize">
-              Rows
-              <select id="pageSize">
-                <option value="5">5</option>
-                <option value="10" selected>10</option>
-                <option value="20">20</option>
-                <option value="50">50</option>
-              </select>
-            </label>
+          <div class="toolbar">
+            <label class="muted" for="pageSize">Rows</label>
+            <select id="pageSize" class="button secondary">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="20">20</option>
+              <option value="50">50</option>
+            </select>
             <button class="button secondary compact" id="prevPageBtn" type="button">Previous</button>
             <button class="button secondary compact" id="nextPageBtn" type="button">Next</button>
           </div>
         </div>
       </section>
+    </main>
+
+    <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <section class="card panel modal">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">Edit user</span>
+            <h2 id="editModalTitle">Update user details</h2>
+          </div>
+          <button class="icon-button" id="closeEditModalBtn" type="button" aria-label="Close edit modal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+          </button>
+        </div>
+
+        <form id="editUserForm" class="form" novalidate>
+          <input id="editUserId" type="hidden" />
+          <div class="field">
+            <label for="editFirstName">First name</label>
+            <input id="editFirstName" required />
+            <div class="error-text" data-error-for="editFirstName"></div>
+          </div>
+          <div class="field">
+            <label for="editLastName">Last name</label>
+            <input id="editLastName" required />
+            <div class="error-text" data-error-for="editLastName"></div>
+          </div>
+          <div class="field">
+            <label for="editEmail">Email</label>
+            <input id="editEmail" type="email" required />
+            <div class="error-text" data-error-for="editEmail"></div>
+          </div>
+          <div class="field">
+            <label for="editPhone">Phone</label>
+            <input id="editPhone" />
+            <div class="error-text" data-error-for="editPhone"></div>
+          </div>
+          <div class="field">
+            <label for="editIsActive">Status</label>
+            <select id="editIsActive">
+              <option value="true">Active</option>
+              <option value="false">Inactive</option>
+            </select>
+          </div>
+          <div class="modal-actions">
+            <button class="button secondary" id="cancelEditBtn" type="button">Cancel</button>
+            <button class="button primary" type="submit">Save changes</button>
+          </div>
+        </form>
+      </section>
     </div>
 
     <script>
-      const apiBase = '/api/users';
+      const authBase = '/api/auth';
+      const usersBase = '/api/users';
+      const storageKey = 'nestjs_auth_session';
       const state = {
+        session: JSON.parse(localStorage.getItem(storageKey) || 'null'),
         users: [],
-        meta: {
-          page: 1,
-          limit: 10,
-          total: 0,
-          totalPages: 1,
-        },
+        meta: { page: 1, limit: 10, total: 0, totalPages: 1 },
       };
 
-      const usersBody = document.getElementById('usersBody');
-      const toast = document.getElementById('toast');
-      const statTotal = document.getElementById('statTotal');
-      const statActive = document.getElementById('statActive');
-      const statStatus = document.getElementById('statStatus');
-      const searchInput = document.getElementById('search');
-      const refreshBtn = document.getElementById('refreshBtn');
-      const paginationSummary = document.getElementById('paginationSummary');
-      const pageSizeSelect = document.getElementById('pageSize');
-      const prevPageBtn = document.getElementById('prevPageBtn');
-      const nextPageBtn = document.getElementById('nextPageBtn');
-      const form = document.getElementById('userForm');
-      const submitBtn = document.getElementById('submitBtn');
-      const cancelEditBtn = document.getElementById('cancelEditBtn');
-      const userIdInput = document.getElementById('userId');
-      const formModeText = document.getElementById('formModeText');
+      const $ = (id) => document.getElementById(id);
+      const authView = $('authView');
+      const dashboardView = $('dashboardView');
+      const authToast = $('authToast');
+      const appToast = $('appToast');
+      const loginForm = $('loginForm');
+      const signupForm = $('signupForm');
+      const loginTab = $('loginTab');
+      const signupTab = $('signupTab');
+      const usersBody = $('usersBody');
+      const editModal = $('editModal');
+      const editUserForm = $('editUserForm');
 
       function escapeHtml(value) {
         return String(value ?? '').replace(/[&<>"']/g, (char) => ({
@@ -543,76 +634,214 @@
         })[char]);
       }
 
-      function showToast(message, isError = false) {
-        toast.textContent = message;
-        toast.style.background = isError ? 'rgba(255,107,107,0.12)' : 'rgba(45,212,191,0.1)';
-        toast.style.color = isError ? '#ffb4b4' : '#9ff5e9';
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 3000);
+      function showToast(target, message, isError = false) {
+        target.textContent = message;
+        target.style.background = isError ? 'rgba(251, 113, 133, 0.14)' : 'rgba(34, 197, 94, 0.12)';
+        target.style.color = isError ? '#fecdd3' : '#bbf7d0';
+        target.classList.add('show');
+        setTimeout(() => target.classList.remove('show'), 3500);
       }
 
-      function apiMessage(response) {
-        return response?.message ?? 'Request completed';
+      function setError(id, message = '') {
+        const target = document.querySelector(`[data-error-for="${id}"]`);
+        if (target) target.textContent = message;
       }
 
-      function render(users) {
-        const filtered = users.filter((user) => {
-          const term = searchInput.value.trim().toLowerCase();
-          if (!term) return true;
-          return [user.firstName, user.lastName, user.email, user.phone]
-            .filter(Boolean)
-            .some((value) => String(value).toLowerCase().includes(term));
+      function isEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      function validateAuth(mode) {
+        let valid = true;
+        const prefix = mode === 'login' ? 'login' : 'signup';
+        const email = $(`${prefix}Email`).value.trim();
+        const password = $(`${prefix}Password`).value;
+
+        [
+          `${prefix}Email`,
+          `${prefix}Password`,
+          'signupFirstName',
+          'signupLastName',
+          'signupConfirmPassword',
+          'signupPhone',
+        ].forEach((id) => setError(id));
+
+        if (!isEmail(email)) {
+          setError(`${prefix}Email`, 'Enter a valid email address.');
+          valid = false;
+        }
+
+        if (password.length < 8) {
+          setError(`${prefix}Password`, 'Password must be at least 8 characters.');
+          valid = false;
+        } else if (mode === 'signup' && !/(?=.*[A-Za-z])(?=.*\d)/.test(password)) {
+          setError(`${prefix}Password`, 'Password must include at least one letter and one number.');
+          valid = false;
+        }
+
+        if (mode === 'signup') {
+          const confirmPassword = $('signupConfirmPassword').value;
+          const phone = $('signupPhone').value.trim();
+
+          if ($('signupFirstName').value.trim().length < 2) {
+            setError('signupFirstName', 'First name must be at least 2 characters.');
+            valid = false;
+          }
+          if ($('signupLastName').value.trim().length < 2) {
+            setError('signupLastName', 'Last name must be at least 2 characters.');
+            valid = false;
+          }
+          if (password !== confirmPassword) {
+            setError('signupConfirmPassword', 'Passwords do not match.');
+            valid = false;
+          }
+          if (phone && !/^[0-9+\-\s()]{7,20}$/.test(phone)) {
+            setError('signupPhone', 'Enter a valid phone number or leave it blank.');
+            valid = false;
+          }
+        }
+
+        return valid;
+      }
+
+      function validateEditForm() {
+        let valid = true;
+        ['editFirstName', 'editLastName', 'editEmail', 'editPhone'].forEach((id) => setError(id));
+
+        if ($('editFirstName').value.trim().length < 2) {
+          setError('editFirstName', 'First name must be at least 2 characters.');
+          valid = false;
+        }
+        if ($('editLastName').value.trim().length < 2) {
+          setError('editLastName', 'Last name must be at least 2 characters.');
+          valid = false;
+        }
+        if (!isEmail($('editEmail').value.trim())) {
+          setError('editEmail', 'Enter a valid email address.');
+          valid = false;
+        }
+
+        const phone = $('editPhone').value.trim();
+        if (phone && !/^[0-9+\-\s()]{7,20}$/.test(phone)) {
+          setError('editPhone', 'Enter a valid phone number or leave it blank.');
+          valid = false;
+        }
+
+        return valid;
+      }
+
+      function authHeaders() {
+        return {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${state.session?.accessToken ?? ''}`,
+        };
+      }
+
+      async function apiFetch(url, options = {}) {
+        const response = await fetch(url, {
+          ...options,
+          headers: {
+            ...(options.headers ?? {}),
+            ...(state.session ? authHeaders() : { 'Content-Type': 'application/json' }),
+          },
         });
+        const json = await response.json();
+        if (response.status === 401) {
+          logout(false);
+        }
+        if (!response.ok || !json.success) {
+          throw new Error(json.message || 'Request failed');
+        }
+        return json;
+      }
 
-        statTotal.textContent = String(state.meta.total);
-        statActive.textContent = String(users.filter((user) => user.isActive).length);
-        paginationSummary.textContent = `Page ${state.meta.page} of ${state.meta.totalPages} - ${state.meta.total} total users`;
-        prevPageBtn.disabled = state.meta.page <= 1;
-        nextPageBtn.disabled = state.meta.page >= state.meta.totalPages;
+      function setSession(data) {
+        state.session = data;
+        localStorage.setItem(storageKey, JSON.stringify(data));
+        renderSession();
+      }
 
-        if (!filtered.length) {
-          usersBody.innerHTML = `
-            <tr>
-              <td colspan="6" class="muted">No users found.</td>
-            </tr>
-          `;
+      function logout(showMessage = true) {
+        state.session = null;
+        localStorage.removeItem(storageKey);
+        renderSession();
+        if (showMessage) showToast(authToast, 'Logged out');
+      }
+
+      function renderSession() {
+        const loggedIn = Boolean(state.session?.accessToken);
+        authView.classList.toggle('hidden', loggedIn);
+        dashboardView.classList.toggle('hidden', !loggedIn);
+        if (loggedIn) {
+          $('currentUserText').textContent = `${state.session.user.firstName} ${state.session.user.lastName} - ${state.session.user.email}`;
+          loadUsers();
+        }
+      }
+
+      async function submitAuth(mode, payload) {
+        const json = await apiFetch(`${authBase}/${mode}`, {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        if (mode === 'signup') {
+          signupForm.reset();
+          switchAuthTab('login');
+          showToast(authToast, 'Account created successfully. Please login now.');
+          $('loginEmail').value = payload.email;
+          $('loginPassword').focus();
           return;
         }
 
-        usersBody.innerHTML = filtered
-          .map(
-            (user) => `
-              <tr>
-                <td>
-                  <strong>${escapeHtml(user.firstName)} ${escapeHtml(user.lastName)}</strong><br />
-                  <span class="muted">${escapeHtml(user.id)}</span>
-                </td>
-                <td>${escapeHtml(user.email)}</td>
-                <td>${escapeHtml(user.phone ?? '-')}</td>
-                <td>
-                  <span class="status ${user.isActive ? 'on' : 'off'}">
-                    ${user.isActive ? 'Active' : 'Inactive'}
-                  </span>
-                </td>
-                <td>${new Date(user.createdAt).toLocaleString()}</td>
-                <td>
-                  <div class="row-actions">
-                    <button class="button secondary compact" type="button" onclick="editUser('${escapeHtml(
-                      user.id,
-                    )}')">Edit</button>
-                    <button class="button danger compact" type="button" onclick="deleteUser('${escapeHtml(
-                      user.id,
-                    )}')">Delete</button>
-                  </div>
-                </td>
-              </tr>
-            `,
-          )
-          .join('');
+        setSession(json.data);
+        showToast(appToast, json.message);
+      }
+
+      function switchAuthTab(mode) {
+        const login = mode === 'login';
+        loginTab.classList.toggle('active', login);
+        signupTab.classList.toggle('active', !login);
+        loginForm.classList.toggle('hidden', !login);
+        signupForm.classList.toggle('hidden', login);
+        authToast.classList.remove('show');
+      }
+
+      function renderUsers() {
+        $('statTotal').textContent = String(state.meta.total);
+        $('statActive').textContent = String(state.users.filter((user) => user.isActive).length);
+        $('statStatus').textContent = 'Online';
+        $('paginationSummary').textContent = `Page ${state.meta.page} of ${state.meta.totalPages} - ${state.meta.total} total users`;
+        $('prevPageBtn').disabled = state.meta.page <= 1;
+        $('nextPageBtn').disabled = state.meta.page >= state.meta.totalPages;
+
+        if (!state.users.length) {
+          usersBody.innerHTML = '<tr><td colspan="6" class="muted">No users found.</td></tr>';
+          return;
+        }
+
+        usersBody.innerHTML = state.users.map((user) => `
+          <tr>
+            <td><strong>${escapeHtml(user.firstName)} ${escapeHtml(user.lastName)}</strong><br /><span class="muted">${escapeHtml(user.id)}</span></td>
+            <td>${escapeHtml(user.email)}</td>
+            <td>${escapeHtml(user.phone ?? '-')}</td>
+            <td><span class="status ${user.isActive ? 'on' : 'off'}">${user.isActive ? 'Active' : 'Inactive'}</span></td>
+            <td>${new Date(user.createdAt).toLocaleString()}</td>
+            <td>
+              <div class="row-actions">
+                <button class="icon-button" type="button" onclick="editUser('${escapeHtml(user.id)}')" aria-label="Edit ${escapeHtml(user.firstName)} ${escapeHtml(user.lastName)}" title="Edit">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z" /></svg>
+                </button>
+                <button class="icon-button danger" type="button" onclick="deleteUser('${escapeHtml(user.id)}')" aria-label="Delete ${escapeHtml(user.firstName)} ${escapeHtml(user.lastName)}" title="Delete">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" /><path d="M10 11v5" /><path d="M14 11v5" /></svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
       }
 
       async function loadUsers() {
-        statStatus.textContent = 'Loading...';
+        if (!state.session) return;
+        $('statStatus').textContent = 'Loading...';
         try {
           const params = new URLSearchParams({
             page: String(state.meta.page),
@@ -620,162 +849,148 @@
             sort: 'createdAt',
             order: 'DESC',
           });
-          const search = searchInput.value.trim();
-          if (search) {
-            params.set('search', search);
-          }
+          const search = $('search').value.trim();
+          if (search) params.set('search', search);
 
-          const response = await fetch(`${apiBase}?${params.toString()}`);
-          const json = await response.json();
-          if (!response.ok || !json.success) {
-            throw new Error(json.message || 'Failed to load users');
-          }
-
+          const json = await apiFetch(`${usersBase}?${params.toString()}`);
           state.users = json.data.items ?? [];
           state.meta = json.data.meta ?? state.meta;
-          render(state.users);
-          statStatus.textContent = 'Online';
+          renderUsers();
         } catch (error) {
-          usersBody.innerHTML = `
-            <tr>
-              <td colspan="6" class="error">${escapeHtml(error.message)}</td>
-            </tr>
-          `;
-          statStatus.textContent = 'Offline';
-          showToast(error.message, true);
+          $('statStatus').textContent = 'Offline';
+          usersBody.innerHTML = `<tr><td colspan="6" style="color:#fecdd3">${escapeHtml(error.message)}</td></tr>`;
+          showToast(appToast, error.message, true);
         }
       }
 
-      async function createUser(payload) {
-        const response = await fetch(apiBase, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(payload),
-        });
-        const json = await response.json();
-        if (!response.ok || !json.success) {
-          throw new Error(json.message || 'Failed to create user');
-        }
-        return json;
+      function openEditModal(user) {
+        $('editUserId').value = user.id;
+        $('editFirstName').value = user.firstName;
+        $('editLastName').value = user.lastName;
+        $('editEmail').value = user.email;
+        $('editPhone').value = user.phone ?? '';
+        $('editIsActive').value = String(user.isActive);
+        editModal.classList.remove('hidden');
+        $('editFirstName').focus();
       }
 
-      async function updateUser(id, payload) {
-        const response = await fetch(`${apiBase}/${id}`, {
-          method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(payload),
-        });
-        const json = await response.json();
-        if (!response.ok || !json.success) {
-          throw new Error(json.message || 'Failed to update user');
-        }
-        return json;
-      }
-
-      function setFormMode(user) {
-        const isEditing = Boolean(user);
-        userIdInput.value = user?.id ?? '';
-        document.getElementById('firstName').value = user?.firstName ?? '';
-        document.getElementById('lastName').value = user?.lastName ?? '';
-        document.getElementById('email').value = user?.email ?? '';
-        document.getElementById('phone').value = user?.phone ?? '';
-        document.getElementById('isActive').value = String(user?.isActive ?? true);
-        submitBtn.textContent = isEditing ? 'Update user' : 'Create user';
-        formModeText.textContent = isEditing
-          ? `Editing ${user.firstName} ${user.lastName}`
-          : 'Create or update records from the browser.';
-        cancelEditBtn.hidden = !isEditing;
+      function closeEditModal() {
+        editUserForm.reset();
+        ['editFirstName', 'editLastName', 'editEmail', 'editPhone'].forEach((id) => setError(id));
+        editModal.classList.add('hidden');
       }
 
       function editUser(id) {
         const user = state.users.find((item) => item.id === id);
         if (!user) {
-          showToast('User not found in current list', true);
+          showToast(appToast, 'User not found in current page', true);
           return;
         }
 
-        setFormMode(user);
-        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        openEditModal(user);
       }
 
       async function deleteUser(id) {
-        if (!confirm('Delete this user?')) {
-          return;
-        }
-
+        if (!confirm('Delete this user?')) return;
         try {
-          const response = await fetch(`${apiBase}/${id}`, { method: 'DELETE' });
-          const json = await response.json();
-          if (!response.ok || !json.success) {
-            throw new Error(json.message || 'Failed to delete user');
-          }
-
-          showToast(apiMessage(json));
+          const json = await apiFetch(`${usersBase}/${id}`, { method: 'DELETE' });
+          showToast(appToast, json.message);
           await loadUsers();
         } catch (error) {
-          showToast(error.message, true);
+          showToast(appToast, error.message, true);
         }
       }
 
-      window.deleteUser = deleteUser;
       window.editUser = editUser;
+      window.deleteUser = deleteUser;
 
-      refreshBtn.addEventListener('click', loadUsers);
-      searchInput.addEventListener('input', () => {
+      loginTab.addEventListener('click', () => switchAuthTab('login'));
+      signupTab.addEventListener('click', () => switchAuthTab('signup'));
+      $('logoutBtn').addEventListener('click', () => logout());
+      $('refreshBtn').addEventListener('click', loadUsers);
+      $('closeEditModalBtn').addEventListener('click', closeEditModal);
+      $('cancelEditBtn').addEventListener('click', closeEditModal);
+      editModal.addEventListener('click', (event) => {
+        if (event.target === editModal) closeEditModal();
+      });
+      $('search').addEventListener('input', () => {
         state.meta.page = 1;
         loadUsers();
       });
-      pageSizeSelect.addEventListener('change', () => {
+      $('pageSize').addEventListener('change', () => {
         state.meta.page = 1;
-        state.meta.limit = Number(pageSizeSelect.value);
+        state.meta.limit = Number($('pageSize').value);
         loadUsers();
       });
-      prevPageBtn.addEventListener('click', () => {
+      $('prevPageBtn').addEventListener('click', () => {
         if (state.meta.page > 1) {
           state.meta.page -= 1;
           loadUsers();
         }
       });
-      nextPageBtn.addEventListener('click', () => {
+      $('nextPageBtn').addEventListener('click', () => {
         if (state.meta.page < state.meta.totalPages) {
           state.meta.page += 1;
           loadUsers();
         }
       });
-      cancelEditBtn.addEventListener('click', () => {
-        form.reset();
-        setFormMode(null);
-      });
 
-      form.addEventListener('submit', async (event) => {
+      loginForm.addEventListener('submit', async (event) => {
         event.preventDefault();
-        const payload = {
-          firstName: document.getElementById('firstName').value.trim(),
-          lastName: document.getElementById('lastName').value.trim(),
-          email: document.getElementById('email').value.trim(),
-          phone: document.getElementById('phone').value.trim() || undefined,
-          isActive: document.getElementById('isActive').value === 'true',
-        };
-
+        if (!validateAuth('login')) return;
         try {
-          const currentUserId = userIdInput.value;
-          const result = currentUserId
-            ? await updateUser(currentUserId, payload)
-            : await createUser(payload);
-          showToast(apiMessage(result));
-          form.reset();
-          setFormMode(null);
-          await loadUsers();
+          await submitAuth('login', {
+            email: $('loginEmail').value.trim(),
+            password: $('loginPassword').value,
+          });
         } catch (error) {
-          showToast(error.message, true);
+          showToast(authToast, error.message, true);
         }
       });
 
-      loadUsers();
+      signupForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!validateAuth('signup')) return;
+        try {
+          await submitAuth('signup', {
+            firstName: $('signupFirstName').value.trim(),
+            lastName: $('signupLastName').value.trim(),
+            email: $('signupEmail').value.trim(),
+            password: $('signupPassword').value,
+            phone: $('signupPhone').value.trim() || undefined,
+          });
+        } catch (error) {
+          showToast(authToast, error.message, true);
+        }
+      });
+
+      editUserForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!validateEditForm()) return;
+
+        const id = $('editUserId').value;
+        const payload = {
+          firstName: $('editFirstName').value.trim(),
+          lastName: $('editLastName').value.trim(),
+          email: $('editEmail').value.trim(),
+          phone: $('editPhone').value.trim() || undefined,
+          isActive: $('editIsActive').value === 'true',
+        };
+
+        try {
+          const json = await apiFetch(`${usersBase}/${id}`, {
+            method: 'PATCH',
+            body: JSON.stringify(payload),
+          });
+          closeEditModal();
+          showToast(appToast, json.message);
+          await loadUsers();
+        } catch (error) {
+          showToast(appToast, error.message, true);
+        }
+      });
+
+      renderSession();
     </script>
   </body>
-  </html>
+</html>

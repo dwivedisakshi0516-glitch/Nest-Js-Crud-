@@ -18,6 +18,9 @@ export class UserEntity {
   @Column({ type: 'varchar', length: 32, nullable: true })
   phone!: string | null;
 
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  passwordHash!: string | null;
+
   @Column({ type: 'boolean', default: true })
   isActive!: boolean;
 

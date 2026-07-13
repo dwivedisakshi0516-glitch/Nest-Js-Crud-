@@ -8,6 +8,7 @@ import { join } from 'path';
 import { appConfig } from './config/app.config';
 import { databaseConfig } from './config/database.config';
 import { redisConfig } from './config/redis.config';
+import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
 import { RedisModule } from './shared/cache/redis.module';
 
@@ -46,6 +47,7 @@ import { RedisModule } from './shared/cache/redis.module';
       exclude: ['/api*', '/docs*'],
     }),
     RedisModule,
+    AuthModule,
     UsersModule,
   ],
 })
