@@ -1,0 +1,3 @@
+export const REDIS_CLIENT = 'REDIS_CLIENT';
+export const REDIS_OPTIONS = 'REDIS_OPTIONS';
+export const CACHE_DEFAULT_TTL_SECONDS = 300;
