@@ -2,21 +2,13 @@ import { Injectable } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
 
+import { USER_SORT_FIELDS } from '../../../common/constants/validation.constants';
 import { buildPaginationMeta } from '../../../common/utils/pagination.util';
 import { UserEntity } from '../entities/user.entity';
 import { UserQueryDto } from '../dto/user-query.dto';
 import { UsersRepositoryInterface } from '../interfaces/users-repository.interface';
 
-const ALLOWED_SORT_FIELDS = new Set([
-  'id',
-  'firstName',
-  'lastName',
-  'email',
-  'phone',
-  'isActive',
-  'createdAt',
-  'updatedAt',
-]);
+const ALLOWED_SORT_FIELDS = new Set<string>(USER_SORT_FIELDS);
 
 @Injectable()
 export class UsersRepository implements UsersRepositoryInterface {
@@ -27,7 +19,10 @@ export class UsersRepository implements UsersRepositoryInterface {
   }
 
   findByEmail(email: string): Promise<UserEntity | null> {
-    return this.repository.findOne({ where: { email } });
+    return this.repository
+      .createQueryBuilder('user')
+      .where('LOWER(user.email) = LOWER(:email)', { email })
+      .getOne();
   }
 
   findById(id: string): Promise<UserEntity | null> {
@@ -68,7 +63,16 @@ export class UsersRepository implements UsersRepositoryInterface {
 
     if (query.search) {
       qb.andWhere(
-        '(user.firstName ILIKE :search OR user.lastName ILIKE :search OR user.email ILIKE :search OR user.phone ILIKE :search)',
+        `(
+          user.firstName ILIKE :search
+          OR user.lastName ILIKE :search
+          OR user.email ILIKE :search
+          OR user.phone ILIKE :search
+          OR user.alternatePhone ILIKE :search
+          OR user.addressCity ILIKE :search
+          OR user.addressState ILIKE :search
+          OR user.addressCountry ILIKE :search
+        )`,
         { search: `%${query.search}%` },
       );
     }
@@ -90,6 +94,11 @@ export class UsersRepository implements UsersRepositoryInterface {
   }
 
   async existsByEmail(email: string): Promise<boolean> {
-    return this.repository.exist({ where: { email } });
+    const count = await this.repository
+      .createQueryBuilder('user')
+      .where('LOWER(user.email) = LOWER(:email)', { email })
+      .getCount();
+
+    return count > 0;
   }
 }

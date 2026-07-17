@@ -5,9 +5,17 @@ import {
   IsEmail,
   IsOptional,
   IsString,
+  MaxLength,
   Length,
   Matches,
 } from 'class-validator';
+
+import {
+  normalizeEmail,
+  normalizePhoneInput,
+  PHONE_E164_REGEX,
+  STRONG_PASSWORD_REGEX,
+} from '../../../common/constants/validation.constants';
 
 export class SignupDto {
   @ApiProperty({ example: 'John', minLength: 2, maxLength: 50 })
@@ -21,27 +29,31 @@ export class SignupDto {
   lastName!: string;
 
   @ApiProperty({ example: 'john.doe@example.com' })
+  @Transform(({ value }) => normalizeEmail(value))
   @IsEmail()
+  @MaxLength(255)
   email!: string;
 
   @ApiProperty({
-    example: 'StrongPass123',
+    example: 'Str0ng!Pass',
     minLength: 8,
     maxLength: 72,
-    description: 'Must include at least one letter and one number.',
+    description: 'Must include uppercase, lowercase, number, and special character.',
   })
   @IsString()
   @Length(8, 72)
-  @Matches(/^(?=.*[A-Za-z])(?=.*\d).+$/, {
-    message: 'password must contain at least one letter and one number',
+  @Matches(STRONG_PASSWORD_REGEX, {
+    message:
+      'password must include uppercase and lowercase letters, a number, and a special character',
   })
   password!: string;
 
   @ApiPropertyOptional({ example: '+1-202-555-0143' })
+  @Transform(({ value }) => normalizePhoneInput(value))
   @IsOptional()
   @IsString()
-  @Matches(/^[0-9+\-\s()]{7,20}$/, {
-    message: 'phone must be a valid phone number',
+  @Matches(PHONE_E164_REGEX, {
+    message: 'phone must include a country code and contain 8 to 15 digits',
   })
   phone?: string;
 

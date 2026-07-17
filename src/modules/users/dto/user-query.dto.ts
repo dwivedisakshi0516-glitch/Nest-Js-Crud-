@@ -3,12 +3,17 @@ import { Transform } from 'class-transformer';
 import { IsBoolean, IsIn, IsOptional, IsString } from 'class-validator';
 
 import { PaginationQueryDto } from '../../../common/dto/pagination-query.dto';
+import {
+  normalizeSearchInput,
+  USER_SORT_FIELDS,
+} from '../../../common/constants/validation.constants';
 
 export class UserQueryDto extends PaginationQueryDto {
   @ApiPropertyOptional({
     description: 'Search term applied to first name, last name, email, and phone.',
     example: 'john',
   })
+  @Transform(({ value }) => normalizeSearchInput(value))
   @IsOptional()
   @IsString()
   search?: string;
@@ -16,9 +21,11 @@ export class UserQueryDto extends PaginationQueryDto {
   @ApiPropertyOptional({
     description: 'Field used for sorting.',
     example: 'createdAt',
+    enum: USER_SORT_FIELDS,
   })
   @IsOptional()
   @IsString()
+  @IsIn(USER_SORT_FIELDS)
   sort?: string;
 
   @ApiPropertyOptional({

@@ -7,7 +7,6 @@ describe('UsersRepository', () => {
   let repository: UsersRepository;
 
   const repoMock = {
-    findOne: jest.fn(),
     save: jest.fn(),
     update: jest.fn(),
     delete: jest.fn(),
@@ -16,11 +15,14 @@ describe('UsersRepository', () => {
     createQueryBuilder: jest.fn(),
   };
   const queryBuilderMock = {
+    where: jest.fn().mockReturnThis(),
     andWhere: jest.fn().mockReturnThis(),
     orderBy: jest.fn().mockReturnThis(),
     skip: jest.fn().mockReturnThis(),
     take: jest.fn().mockReturnThis(),
     getManyAndCount: jest.fn(),
+    getOne: jest.fn(),
+    getCount: jest.fn(),
   };
 
   beforeEach(async () => {
@@ -41,10 +43,15 @@ describe('UsersRepository', () => {
   });
 
   it('finds a user by email', async () => {
-    repoMock.findOne.mockResolvedValue({ id: '1', email: 'john@example.com' });
+    repoMock.createQueryBuilder.mockReturnValue(queryBuilderMock);
+    queryBuilderMock.getOne.mockResolvedValue({ id: '1', email: 'john@example.com' });
 
     const result = await repository.findByEmail('john@example.com');
 
+    expect(repoMock.createQueryBuilder).toHaveBeenCalledWith('user');
+    expect(queryBuilderMock.where).toHaveBeenCalledWith('LOWER(user.email) = LOWER(:email)', {
+      email: 'john@example.com',
+    });
     expect(result).toMatchObject({ email: 'john@example.com' });
   });
 

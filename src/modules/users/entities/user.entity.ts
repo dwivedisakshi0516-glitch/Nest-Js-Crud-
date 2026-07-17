@@ -15,8 +15,23 @@ export class UserEntity {
   @Column({ type: 'varchar', length: 255, unique: true })
   email!: string;
 
-  @Column({ type: 'varchar', length: 32, nullable: true })
+  @Column({ type: 'varchar', length: 16, nullable: true })
   phone!: string | null;
+
+  @Column({ type: 'varchar', length: 16, nullable: true })
+  alternatePhone!: string | null;
+
+  @Column({ type: 'text', nullable: true })
+  profilePicture!: string | null;
+
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  addressCity!: string | null;
+
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  addressState!: string | null;
+
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  addressCountry!: string | null;
 
   @Column({ type: 'varchar', length: 255, nullable: true })
   passwordHash!: string | null;

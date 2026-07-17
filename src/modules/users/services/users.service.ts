@@ -30,6 +30,11 @@ export class UsersService {
       lastName: dto.lastName,
       email: dto.email,
       phone: dto.phone ?? null,
+      alternatePhone: dto.alternatePhone ?? null,
+      profilePicture: dto.profilePicture ?? null,
+      addressCity: dto.addressCity ?? null,
+      addressState: dto.addressState ?? null,
+      addressCountry: dto.addressCountry ?? null,
       isActive: dto.isActive ?? true,
     });
 
@@ -85,11 +90,16 @@ export class UsersService {
     }
 
     const updatedUser = await this.usersRepository.update(id, {
-      firstName: dto.firstName ?? existingUser.firstName,
-      lastName: dto.lastName ?? existingUser.lastName,
-      email: dto.email ?? existingUser.email,
-      phone: dto.phone ?? existingUser.phone,
-      isActive: dto.isActive ?? existingUser.isActive,
+      firstName: dto.firstName === undefined ? existingUser.firstName : dto.firstName,
+      lastName: dto.lastName === undefined ? existingUser.lastName : dto.lastName,
+      email: dto.email === undefined ? existingUser.email : dto.email,
+      phone: dto.phone === undefined ? existingUser.phone : dto.phone,
+      alternatePhone: dto.alternatePhone === undefined ? existingUser.alternatePhone : dto.alternatePhone,
+      profilePicture: dto.profilePicture === undefined ? existingUser.profilePicture : dto.profilePicture,
+      addressCity: dto.addressCity === undefined ? existingUser.addressCity : dto.addressCity,
+      addressState: dto.addressState === undefined ? existingUser.addressState : dto.addressState,
+      addressCountry: dto.addressCountry === undefined ? existingUser.addressCountry : dto.addressCountry,
+      isActive: dto.isActive === undefined ? existingUser.isActive : dto.isActive,
     });
 
     await this.invalidateCaches(id);
